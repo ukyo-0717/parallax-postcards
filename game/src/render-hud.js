@@ -1,0 +1,8 @@
+export function drawHuntHUD(ctx,{card,remaining,score,streak,hintsLeft,time,totalTime}){
+  const label=(s,x,y,size=18,color='#f4e8c9')=>{ctx.fillStyle=color;ctx.font=`${size}px Georgia`;ctx.fillText(s,x,y)};
+  label(card.name.toUpperCase(),58,44,25);label(card.place,58,70,15,'#d1d6c4');label(`${remaining} LEFT`,58,137,48,remaining===1?'#ffd66b':'#f2ce79');
+  label(`FOUND ${card.count-remaining}/${card.count}    SCORE ${score}    STREAK ${streak}    HINTS ${hintsLeft}`,58,178,17,'#e9dec5');
+  ctx.fillStyle='#435d58';ctx.fillRect(790,42,420,14);ctx.fillStyle=time<20?'#d44f43':'#e7b96a';ctx.fillRect(790,42,420*Math.min(1,time/totalTime),14);label(`LAST TRAIN  ${Math.ceil(time)}s`,790,83,21,time<20?'#ff8272':'#f4e8c9');
+}
+export function drawFindMarkers(ctx,differences,found,bounds){for(const index of found)for(const b of bounds){const d=differences[index],x=b.x+d.x*b.w,y=b.y+d.y*b.h;ctx.strokeStyle='#102d35';ctx.lineWidth=10;ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#fff0a0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#102d35';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff7c2';ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()}}
+export function drawCrosshair(ctx,mouse){ctx.strokeStyle='#102d35';ctx.lineWidth=5;ctx.beginPath();ctx.arc(mouse.x,mouse.y,12,0,Math.PI*2);ctx.moveTo(mouse.x-19,mouse.y);ctx.lineTo(mouse.x+19,mouse.y);ctx.moveTo(mouse.x,mouse.y-19);ctx.lineTo(mouse.x,mouse.y+19);ctx.stroke();ctx.strokeStyle='#fff4bd';ctx.lineWidth=2;ctx.beginPath();ctx.arc(mouse.x,mouse.y,12,0,Math.PI*2);ctx.moveTo(mouse.x-19,mouse.y);ctx.lineTo(mouse.x+19,mouse.y);ctx.moveTo(mouse.x,mouse.y-19);ctx.lineTo(mouse.x,mouse.y+19);ctx.stroke()}

@@ -1,0 +1,6 @@
+[
+  {"name":"1-cover.jpg","query":"?shot=cover&seed=271828"},
+  {"name":"2-rack.jpg","query":"?shot=rack&seed=271828"},
+  {"name":"3-loupe.jpg","query":"?shot=loupe&seed=271828"},
+  {"name":"4-results.jpg","query":"?shot=results&seed=271828"}
+]
